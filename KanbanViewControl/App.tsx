@@ -32,6 +32,7 @@ import {
 } from "./lib/board-config";
 import { getLocaleFromLanguageId, getStrings } from "./lib/strings";
 import { getClientUrl, loadWebResourceScript } from "./lib/load-validation-script";
+import { applyFilterOrder, FilterOrderStore, filterOrderSettingKey } from "./lib/filter-order";
 import { Spinner, SpinnerSize } from "@fluentui/react";
 import { IDropdownOption } from "@fluentui/react/lib/Dropdown";
 import { CardInfo, CardItem } from "./interfaces";
@@ -739,6 +740,44 @@ const App = ({ context, notificationPosition }: IProps) => {
       .catch(() => setCurrentUserDisplayName(null));
   }, [currentUserId, hasWebApi]);
 
+  // Eigene Reihenfolge der Schnellfilter je Nutzer (PKC-5): sofort aus dem Browser, danach aus dem CRM
+  // (Tabelle cre56_kanban_user_setting). Aendert der Nutzer die Reihenfolge, bevor das CRM geantwortet hat,
+  // gewinnt seine Aenderung (das Speichern laeuft im Store nach dem Laden).
+  const filterOrderKey = viewId && storageEntityType ? filterOrderSettingKey(storageEntityType, viewId) : null;
+  const filterOrderStore = useMemo(
+    () =>
+      filterOrderKey
+        ? new FilterOrderStore({
+            api: context.webAPI as unknown as ConstructorParameters<typeof FilterOrderStore>[0]["api"],
+            storage: typeof window !== "undefined" ? window.localStorage : null,
+            userId: currentUserId,
+            key: filterOrderKey,
+          })
+        : null,
+    [filterOrderKey, currentUserId, hasWebApi]
+  );
+  const [quickFilterOrder, setQuickFilterOrderState] = useState<string[] | null>(() => filterOrderStore?.initial() ?? null);
+  const filterOrderChangedRef = useRef(false);
+  useEffect(() => {
+    if (!filterOrderStore) return;
+    let alive = true;
+    filterOrderChangedRef.current = false;
+    setQuickFilterOrderState(filterOrderStore.initial());
+    filterOrderStore.load().then((order) => {
+      if (alive && !filterOrderChangedRef.current) setQuickFilterOrderState(order);
+    }).catch(() => undefined);
+    return () => { alive = false; };
+  }, [filterOrderStore]);
+  const setQuickFilterOrder = useCallback((order: string[] | null) => {
+    filterOrderChangedRef.current = true;
+    setQuickFilterOrderState(order);
+    void filterOrderStore?.save(order);
+  }, [filterOrderStore]);
+  const orderedQuickFilterFieldsConfig = useMemo(
+    () => applyFilterOrder(quickFilterFieldsConfig, quickFilterOrder),
+    [quickFilterFieldsConfig, quickFilterOrder]
+  );
+
   // Re-apply preset with {{currentUser}} once the user name is loaded
   useEffect(() => {
     if (!currentUserDisplayName || !selectedFilterPresetId) return;
@@ -1370,7 +1409,10 @@ const App = ({ context, notificationPosition }: IProps) => {
         configErrors,
         reportConfigError,
         clearConfigError,
-        quickFilterFieldsConfig,
+        quickFilterFieldsConfig: orderedQuickFilterFieldsConfig,
+        quickFilterDefaultOrder: quickFilterFieldsConfig.map((c) => c.key),
+        quickFilterOrder,
+        setQuickFilterOrder,
         quickFilterValues,
         setQuickFilterValue,
         quickFilterOptions,

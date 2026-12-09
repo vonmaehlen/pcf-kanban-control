@@ -4,6 +4,7 @@ import { BoardContext } from "../../context/board-context";
 import KanbanDropdown from "../dropdown/Dropdown";
 import DateFilter from "./DateFilter";
 import NumberFilter from "./NumberFilter";
+import FilterOrderPanel from "./FilterOrderPanel";
 import { IDropdownOption } from "@fluentui/react/lib/Dropdown";
 import { Callout } from "@fluentui/react/lib/Callout";
 import { IconButton } from "@fluentui/react/lib/Button";
@@ -196,6 +197,9 @@ const QuickFilters = () => {
     filterPresetsConfig,
     selectedFilterPresetId,
     applyFilterPreset,
+    quickFilterDefaultOrder,
+    quickFilterOrder,
+    setQuickFilterOrder,
   } = useContext(BoardContext);
   const strings = getStrings(locale);
 
@@ -339,6 +343,15 @@ const QuickFilters = () => {
               </Callout>
             )}
           </div>
+        )}
+        {(quickFilterFieldsConfig?.length ?? 0) > 1 && (
+          <FilterOrderPanel
+            filters={quickFilterFieldsConfig}
+            defaultOrder={quickFilterDefaultOrder}
+            savedOrder={quickFilterOrder}
+            onChange={setQuickFilterOrder}
+            strings={strings}
+          />
         )}
         {filtersActive && (
           <IconButton

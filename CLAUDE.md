@@ -79,6 +79,13 @@ Responsive filter bar above the board with inline dropdowns, a funnel button (ri
 - The funnel button shows a badge with the count of active hidden filters.
 - Layout: `[Inline filters...]  [Funnel ▼] [Preset ▼] [Sort ▼] [Search]`
 
+### Own quick filter order per user (`lib/filter-order.ts`, PKC-5)
+
+- Button "Filter anordnen" (`FilterOrderPanel.tsx`, next to the funnel; shown with 2+ quick filters): drag or arrow buttons (keyboard, focus stays on the moved filter). Bar and popup filters are ordered separately; `inPopup` stays config. "Auf Standard zurücksetzen" stores `order: null`.
+- `App.tsx` applies the order (`applyFilterOrder`) to `quickFilterFieldsConfig` before it goes into the context. New filters go to the end, removed ones drop silently.
+- Stored per user and view in Dataverse table `cre56_kanban_user_setting` (user-owned, `cre56_name` = `quickFilterOrder:<entity>:<viewid>`, `cre56_value` = JSON), created with `scripts/create_kanban_user_setting.py --target development|prod [--apply]` (also grants user-level read/create/write to the board roles). localStorage holds the same value as instant state and fallback when the table or the rights are missing (`FilterOrderStore`).
+- Test: `node KanbanViewControl/lib/filter-order.test.mjs`.
+
 ### Numeric filters on OptionSet fields
 
 - OptionSet/Choice columns (Picklist, Status, State, MultiSelectPicklist — detected via `isOptionSetColumnDataType`) keep the **value-list** quick filter UI; they are deliberately excluded from the number-field heuristic in `App.tsx` (`getValue` returns a number and would otherwise trigger the number filter UI).
