@@ -1090,3 +1090,101 @@ body {
   cursor: pointer;
   text-decoration: underline;
 }
+
+/* --- Filter anordnen (eigene Reihenfolge je Nutzer, PKC-5) --- */
+.kanban-quick-filters-order-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.kanban-filter-order {
+  padding: 12px 16px;
+  min-width: 280px;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kanban-filter-order-hint {
+  font-size: 12px;
+  color: #605e5c;
+}
+
+.kanban-filter-order-group-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #605e5c;
+  margin-bottom: 4px;
+}
+
+.kanban-filter-order-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kanban-filter-order-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 2px 8px;
+  border: 1px solid #edebe9;
+  border-radius: 4px;
+  background: #fff;
+  cursor: grab;
+}
+
+.kanban-filter-order-row:hover {
+  background: #f3f2f1;
+}
+
+.kanban-filter-order-row--dragging {
+  opacity: 0.5;
+}
+
+.kanban-filter-order-row--drop {
+  border-color: #0078d4;
+  box-shadow: inset 0 2px 0 #0078d4;
+}
+
+.kanban-filter-order-grip {
+  color: #a19f9d;
+  font-size: 12px;
+  letter-spacing: -2px;
+  user-select: none;
+}
+
+.kanban-filter-order-label {
+  flex: 1;
+  font-size: 14px;
+  color: #323130;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kanban-filter-order-move {
+  width: 28px;
+  height: 28px;
+}
+
+.kanban-filter-order-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.kanban-filter-order-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

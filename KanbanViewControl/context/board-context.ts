@@ -86,6 +86,12 @@ interface IBoardContext {
   clearConfigError: (property: string) => void,
   /** Quick filter: fields configured for filtering (from backend) */
   quickFilterFieldsConfig: QuickFilterFieldConfig[],
+  /** Quick filter: keys in configuration order (default order before the user's own order is applied) */
+  quickFilterDefaultOrder: string[],
+  /** Quick filter: the user's own order (keys) or null = configuration order */
+  quickFilterOrder: string[] | null,
+  /** Quick filter: store the user's own order (null = back to the configuration order) */
+  setQuickFilterOrder: (order: string[] | null) => void,
   /** Quick filter: current value per field. Multiselect fields: string[] | null; Boolean: string | null */
   quickFilterValues: Record<string, string | string[] | null>,
   /** Quick filter: set value for a field; null = no filter. Multiselect: string[] | null, otherwise string | null */

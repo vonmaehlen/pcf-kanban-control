@@ -11,13 +11,13 @@
  */
 
 /** Semantische Version – muss mit ControlManifest.Input.xml übereinstimmen. */
-export const CONTROL_VERSION = "1.7.48";
+export const CONTROL_VERSION = "1.7.49";
 
 /** Monoton steigende Build-Nummer. Bei jedem umgesetzten Schritt um 1 erhöhen. */
-export const BUILD_NUMBER = 45;
+export const BUILD_NUMBER = 46;
 
 /** Kurzbeschreibung des zuletzt umgesetzten Schritts (erscheint im Konsolen-Log). */
-export const BUILD_DESCRIPTION = "Aufgabendialog nur noch für Aufgaben (interne Aufgaben migriert)";
+export const BUILD_DESCRIPTION = "Schnellfilter-Reihenfolge je Nutzer (Filter anordnen, im CRM gespeichert)";
 
 /** Formatierte Build-Kennung, z. B. "v1.7.2 (build 1)". */
 export const BUILD_LABEL = `v${CONTROL_VERSION} (build ${BUILD_NUMBER})`;

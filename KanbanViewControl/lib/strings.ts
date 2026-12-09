@@ -40,6 +40,15 @@ export interface Strings {
   quickFilterEmpty: string;
   quickFiltersMoreFilters: string;
   quickFiltersMoreFiltersOpen: string;
+  filterOrderButton: string;
+  filterOrderTitle: string;
+  filterOrderHint: string;
+  filterOrderBar: string;
+  filterOrderPopup: string;
+  filterOrderMoveUp: string;
+  filterOrderMoveDown: string;
+  filterOrderReset: string;
+  filterOrderMoved: string;
   quickFiltersSearchPlaceholder: string;
   recordsIncompletelyLoaded: (loaded: number) => string;
   quickFiltersSearchAriaLabel: string;
@@ -131,6 +140,15 @@ const en: Strings = {
   quickFilterEmpty: "(Empty)",
   quickFiltersMoreFilters: "More filters",
   quickFiltersMoreFiltersOpen: "Open more filters",
+  filterOrderButton: "Arrange filters",
+  filterOrderTitle: "Arrange filters",
+  filterOrderHint: "Drag a filter or use the arrow buttons. Applies only to you, on every device.",
+  filterOrderBar: "Filter bar",
+  filterOrderPopup: "More filters",
+  filterOrderMoveUp: "Move {0} up",
+  filterOrderMoveDown: "Move {0} down",
+  filterOrderReset: "Reset to default",
+  filterOrderMoved: "{0}: position {1} of {2}",
   quickFiltersSearchPlaceholder: "Search in all fields…",
   recordsIncompletelyLoaded: (loaded) => `Only the first ${loaded} records were loaded. The board and the search do not include all records - please narrow the view.`,
   quickFiltersSearchAriaLabel: "Search in all card fields",
@@ -216,6 +234,15 @@ const de: Strings = {
   quickFilterEmpty: "(Leer)",
   quickFiltersMoreFilters: "Weitere Filter",
   quickFiltersMoreFiltersOpen: "Weitere Filter öffnen",
+  filterOrderButton: "Filter anordnen",
+  filterOrderTitle: "Filter anordnen",
+  filterOrderHint: "Filter ziehen oder mit den Pfeilen verschieben. Gilt nur für dich, auf allen Geräten.",
+  filterOrderBar: "Filterleiste",
+  filterOrderPopup: "Weitere Filter",
+  filterOrderMoveUp: "{0} nach oben",
+  filterOrderMoveDown: "{0} nach unten",
+  filterOrderReset: "Auf Standard zurücksetzen",
+  filterOrderMoved: "{0}: Position {1} von {2}",
   quickFiltersSearchPlaceholder: "In allen Feldern suchen…",
   recordsIncompletelyLoaded: (loaded) => `Es wurden nur die ersten ${loaded} Datensätze geladen. Board und Suche umfassen nicht alle Datensätze – bitte die Ansicht einschränken.`,
   quickFiltersSearchAriaLabel: "Suche in allen Kartenfeldern",
